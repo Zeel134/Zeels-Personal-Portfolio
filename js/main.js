@@ -1,160 +1,130 @@
-// Loader
-document.body.classList.add('loading');
-window.addEventListener('load', function () {
-  setTimeout(function () {
-    document.getElementById('loader').classList.add('done');
-    document.body.classList.remove('loading');
-    // reveal hero right away
-    document.querySelectorAll('.hero .reveal').forEach(function (el, i) {
-      setTimeout(function () { el.classList.add('in'); }, i * 120);
-    });
-  }, 1400);
-});
+// =========================================================
+// Mini Zip puzzle (a small web version of my Time Wasters game)
+// Rules: start on 1, visit 2, 3, 4 in order, fill all 25 squares.
+// Drag (or tap squares one by one). Go back over your path to undo.
+// =========================================================
 
-// Nav background on scroll
-var nav = document.querySelector('.nav');
-window.addEventListener('scroll', function () {
-  nav.classList.toggle('scrolled', window.scrollY > 40);
-});
+const SIZE = 5;
+// Numbered squares: index = row * 5 + col
+const NUMBERS = { 0: 1, 19: 2, 10: 3, 12: 4 };
+const LAST = 4;
 
-// Reveal elements as they scroll into view
-var io = new IntersectionObserver(function (entries) {
-  entries.forEach(function (e) {
-    if (e.isIntersecting && !e.target.closest('.hero')) {
-      e.target.classList.add('in');
-      io.unobserve(e.target);
-    }
-  });
-}, { threshold: 0.15 });
-document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+const board = document.getElementById("zip");
+const msg = document.getElementById("zip-msg");
+const resetBtn = document.getElementById("zip-reset");
 
-// Count-up numbers
-var counted = false;
-var statsIo = new IntersectionObserver(function (entries) {
-  if (!entries[0].isIntersecting || counted) return;
-  counted = true;
-  document.querySelectorAll('[data-count]').forEach(function (el) {
-    var end = +el.dataset.count, suffix = el.dataset.suffix || '', start = null;
-    function step(t) {
-      if (!start) start = t;
-      var p = Math.min((t - start) / 1400, 1);
-      el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3))) + suffix;
-      if (p < 1) requestAnimationFrame(step);
-    }
-    requestAnimationFrame(step);
-  });
-}, { threshold: 0.4 });
-statsIo.observe(document.querySelector('.stats'));
+let path = [];        // list of square indexes, in order
+let dragging = false;
+let solved = false;
 
-document.getElementById('year').textContent = new Date().getFullYear();
-
-// ---------- v2 extras ----------
-var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-// Scroll progress bar
-var bar = document.getElementById('progress');
-window.addEventListener('scroll', function () {
-  var h = document.documentElement.scrollHeight - innerHeight;
-  bar.style.width = (h > 0 ? (scrollY / h) * 100 : 0) + '%';
-}, { passive: true });
-
-// Cursor spotlight
-var spot = document.getElementById('spotlight');
-window.addEventListener('pointermove', function (e) {
-  spot.style.setProperty('--x', e.clientX + 'px');
-  spot.style.setProperty('--y', e.clientY + 'px');
-}, { passive: true });
-
-// Typewriter roles
-(function () {
-  var words = ['backend services that scale.', 'full-stack tools people use.', 'AI systems that ship.', 'robots that move precisely.'];
-  var el = document.getElementById('typed'), w = 0, i = 0, del = false;
-  if (reduce) { el.textContent = words[0]; return; }
-  (function tick() {
-    var word = words[w];
-    el.textContent = word.slice(0, i);
-    if (!del && i === word.length) { del = true; return setTimeout(tick, 1600); }
-    if (del && i === 0) { del = false; w = (w + 1) % words.length; }
-    i += del ? -1 : 1;
-    setTimeout(tick, del ? 30 : 60);
-  })();
-})();
-
-// 3D tilt on project cards
-if (!reduce && matchMedia('(hover: hover)').matches) {
-  document.querySelectorAll('.project').forEach(function (card) {
-    card.addEventListener('pointermove', function (e) {
-      var r = card.getBoundingClientRect();
-      var x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
-      card.classList.add('tilting');
-      card.style.transform = 'perspective(1000px) rotateY(' + x * 6 + 'deg) rotateX(' + -y * 6 + 'deg) translateY(-4px)';
-    });
-    card.addEventListener('pointerleave', function () {
-      card.classList.remove('tilting');
-      card.style.transform = '';
-    });
-  });
-
-  // Magnetic buttons
-  document.querySelectorAll('.btn').forEach(function (b) {
-    b.classList.add('magnetic');
-    b.addEventListener('pointermove', function (e) {
-      var r = b.getBoundingClientRect();
-      b.style.transform = 'translate(' + (e.clientX - r.left - r.width / 2) * 0.2 + 'px,' + (e.clientY - r.top - r.height / 2) * 0.3 + 'px)';
-    });
-    b.addEventListener('pointerleave', function () { b.style.transform = ''; });
-  });
-}
-
-// Toast helper
-function toast(msg) {
-  var t = document.createElement('div');
-  t.className = 'toast'; t.textContent = msg; document.body.appendChild(t);
-  requestAnimationFrame(function () { t.classList.add('show'); });
-  setTimeout(function () { t.classList.remove('show'); setTimeout(function () { t.remove(); }, 300); }, 1800);
-}
-
-// Command palette
-(function () {
-  var pal = document.getElementById('palette'), input = document.getElementById('palette-input'), list = document.getElementById('palette-list');
-  var cmds = [
-    { t: 'Go to Experience', k: 'section', run: function () { go('#experience'); } },
-    { t: 'Go to Selected work', k: 'section', run: function () { go('#work'); } },
-    { t: 'Go to Skills', k: 'section', run: function () { go('#skills'); } },
-    { t: 'Go to Impact', k: 'section', run: function () { go('#numbers'); } },
-    { t: 'Copy email address', k: 'action', run: function () { navigator.clipboard && navigator.clipboard.writeText('punjabiz@mcmaster.ca'); toast('Email copied ✓'); } },
-    { t: 'Send me an email', k: 'link', run: function () { location.href = 'mailto:punjabiz@mcmaster.ca'; } },
-    { t: 'Open GitHub', k: 'link', run: function () { open('https://github.com/Zeel134', '_blank'); } },
-    { t: 'Back to top', k: 'action', run: function () { go('#top'); } }
-  ];
-  var shown = cmds, sel = 0;
-  function go(h) { document.querySelector(h).scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); }
-  function render() {
-    list.innerHTML = '';
-    shown.forEach(function (c, i) {
-      var li = document.createElement('li');
-      li.className = i === sel ? 'on' : '';
-      li.innerHTML = '<span></span><small></small>';
-      li.firstChild.textContent = c.t; li.lastChild.textContent = c.k;
-      li.addEventListener('click', function () { pick(i); });
-      list.appendChild(li);
-    });
+// --- build the 25 squares + the SVG line on top ---
+const cells = [];
+for (let i = 0; i < SIZE * SIZE; i++) {
+  const cell = document.createElement("div");
+  cell.className = "cell";
+  cell.dataset.i = i;
+  if (NUMBERS[i]) {
+    const n = document.createElement("span");
+    n.className = "num";
+    n.textContent = NUMBERS[i];
+    cell.appendChild(n);
   }
-  function openP() { pal.hidden = false; input.value = ''; shown = cmds; sel = 0; render(); input.focus(); }
-  function closeP() { pal.hidden = true; }
-  function pick(i) { var c = shown[i]; closeP(); if (c) c.run(); }
-  input.addEventListener('input', function () {
-    var q = input.value.toLowerCase();
-    shown = cmds.filter(function (c) { return c.t.toLowerCase().indexOf(q) > -1; }); sel = 0; render();
-  });
-  document.addEventListener('keydown', function (e) {
-    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); pal.hidden ? openP() : closeP(); return; }
-    if (pal.hidden) return;
-    if (e.key === 'Escape') closeP();
-    else if (e.key === 'ArrowDown') { sel = Math.min(sel + 1, shown.length - 1); render(); e.preventDefault(); }
-    else if (e.key === 'ArrowUp') { sel = Math.max(sel - 1, 0); render(); e.preventDefault(); }
-    else if (e.key === 'Enter') pick(sel);
-  });
-  pal.addEventListener('click', function (e) { if (e.target === pal) closeP(); });
-  document.getElementById('open-palette').addEventListener('click', openP);
-})();
+  board.appendChild(cell);
+  cells.push(cell);
+}
+const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+svg.setAttribute("viewBox", `0 0 ${SIZE} ${SIZE}`);
+const line = document.createElementNS("http://www.w3.org/2000/svg", "polyline");
+line.setAttribute("stroke-width", "0.3");
+svg.appendChild(line);
+board.appendChild(svg);
+
+// --- helpers ---
+const rowOf = (i) => Math.floor(i / SIZE);
+const colOf = (i) => i % SIZE;
+const isNeighbour = (a, b) =>
+  Math.abs(rowOf(a) - rowOf(b)) + Math.abs(colOf(a) - colOf(b)) === 1;
+const nextNumber = () => path.filter((i) => NUMBERS[i]).length + 1;
+
+function cellAt(x, y) {
+  const el = document.elementFromPoint(x, y);
+  const cell = el && el.closest(".cell");
+  return cell && board.contains(cell) ? Number(cell.dataset.i) : null;
+}
+
+// Try to move onto square i. Returns true if the path changed.
+function step(i) {
+  if (solved || i === null) return false;
+  const last = path[path.length - 1];
+  if (i === last) return false;
+
+  // going back one square = undo
+  if (i === path[path.length - 2]) { path.pop(); return true; }
+
+  if (path.includes(i) || !isNeighbour(last, i)) return false;
+
+  if (NUMBERS[i]) {
+    if (NUMBERS[i] !== nextNumber()) return false;               // wrong order
+    if (NUMBERS[i] === LAST && path.length !== SIZE * SIZE - 1) {  // 4 must be last
+      msg.textContent = "Fill every square before 4";
+      return false;
+    }
+  }
+  path.push(i);
+  return true;
+}
+
+function render() {
+  cells.forEach((c, i) => c.classList.toggle("on", path.includes(i)));
+  line.setAttribute(
+    "points",
+    path.map((i) => `${colOf(i) + 0.5},${rowOf(i) + 0.5}`).join(" ")
+  );
+
+  solved = path.length === SIZE * SIZE && NUMBERS[path[path.length - 1]] === LAST;
+  board.classList.toggle("solved", solved);
+  msg.classList.toggle("win", solved);
+  if (solved) {
+    msg.innerHTML = 'Solved! The full game is in C, <a href="#timewasters">see it ↓</a>';
+  } else if (!msg.textContent.startsWith("Fill")) {
+    msg.textContent = `${path.length} / ${SIZE * SIZE} squares`;
+  }
+}
+
+// --- mouse + touch input (pointer events handle both) ---
+board.addEventListener("pointerdown", (e) => {
+  const i = cellAt(e.clientX, e.clientY);
+  if (i === null || solved) return;
+  msg.textContent = "";
+
+  if (path.length === 0) {
+    if (NUMBERS[i] !== 1) { msg.textContent = "Start on 1"; render(); return; }
+    path = [i];
+  } else if (path.includes(i)) {
+    path = path.slice(0, path.indexOf(i) + 1);   // jump back to that square
+  } else if (!step(i)) {
+    render();
+    return;
+  }
+  dragging = true;
+  board.setPointerCapture(e.pointerId);
+  render();
+});
+
+board.addEventListener("pointermove", (e) => {
+  if (!dragging) return;
+  if (step(cellAt(e.clientX, e.clientY))) { msg.textContent = ""; render(); }
+});
+
+const stop = () => { dragging = false; };
+board.addEventListener("pointerup", stop);
+board.addEventListener("pointercancel", stop);
+
+resetBtn.addEventListener("click", () => {
+  path = [];
+  solved = false;
+  msg.textContent = "";
+  render();
+});
+
+render();
