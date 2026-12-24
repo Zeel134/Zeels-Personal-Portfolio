@@ -20,7 +20,7 @@
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html, body { height: 100%; overflow: hidden; }   /* one screen, no scrolling */
+html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }   /* one screen, no scrolling */
 
 body {
   background: var(--bg);
@@ -57,7 +57,8 @@ code { white-space: nowrap; font-family: var(--mono); font-size: 0.85em; backgro
 
 /* ---------- the 3D desk (top of the page) ---------- */
 .desk {
-  position: relative;
+  position: fixed;              /* pinned to the screen, so the page can't scroll */
+  inset: 0;
   height: 100vh;
   height: 100dvh;               /* phones: ignore the browser's address bar */
   overflow: hidden;
