@@ -14,15 +14,15 @@
 <body>
 
   <header class="nav">
-    <a href="#desk" class="logo">ZP</a>
+    <span class="logo">ZP</span>
     <nav>
-      <a href="#work">Work</a>
-      <a href="#experience">Experience</a>
-      <a href="#contact">Contact</a>
+      <button data-key="experience">Experience</button>
+      <button data-key="contact">Contact</button>
+      <a href="https://github.com/Zeel134" target="_blank" rel="noopener">GitHub ↗</a>
     </nav>
   </header>
 
-  <main id="top">
+  <main>
 
     <!-- ============ HERO: a 3D desk you can explore ============ -->
     <section class="desk" id="desk">
@@ -41,10 +41,9 @@
         <button data-key="qarm">Robot arm · Q-Arm</button>
         <button data-key="goodneighbour">Houses · GoodNeighbour</button>
         <button data-key="zip">Zip puzzle</button>
+        <button data-key="experience">Clipboard · Experience</button>
         <button data-key="contact">Sticky note · Contact</button>
       </nav>
-
-      <p class="desk-scroll mono"><a href="#work">or scroll for the plain version ↓</a></p>
 
       <div class="hover-label mono" id="hover-label"></div>
 
@@ -54,155 +53,8 @@
       </aside>
     </section>
 
-    <!-- ============ WORK ============ -->
-    <section id="work" class="work">
-      <h2 class="section-title">Work</h2>
-
-      <!-- SkinAI -->
-      <article class="project" id="skinai" style="--accent: var(--red)">
-        <div class="project-info">
-          <p class="mono kicker">Computer vision + ML · 2026</p>
-          <p class="stat">75.7%</p>
-          <p class="stat-cap">test accuracy across 7 skin-lesion classes</p>
-          <h3>SkinAI</h3>
-          <p class="mono role">My role · built it solo</p>
-          <p>Tracks how a mole or skin spot changes over time from phone photos. An OpenCV pipeline removes hair, outlines the spot and scores its shape, border and colour. I trained an EfficientNet classifier on HAM10000 and served it with ONNX Runtime behind a FastAPI backend.</p>
-          <p class="mono tags">Next.js · TypeScript · FastAPI · OpenCV · PyTorch · ONNX</p>
-          <p class="links"><a href="https://github.com/Zeel134/SkinAI">Code on GitHub ↗</a></p>
-        </div>
-        <figure class="shot"><img src="assets/skinai.png" alt="SkinAI tracker page showing a skin spot timeline" loading="lazy"></figure>
-      </article>
-
-      <!-- Time Wasters -->
-      <article class="project flip" id="timewasters" style="--accent: var(--red)">
-        <div class="project-info">
-          <p class="mono kicker">C · team of 5 · 2026</p>
-          <p class="stat">5 games</p>
-          <p class="stat-cap">in one terminal app, written in C</p>
-          <h3>Time Wasters</h3>
-          <p class="mono role">My role · Zip game, --help, tests</p>
-          <p>Software-themed brain teasers: Connections, Minesweeper, Wordle, Krillion and LinkedIn Zip. I built the Zip game (the one up top), the <code>--help</code> system and the Zip unit tests with gcov coverage, and fixed the Makefile build and test targets. Every push builds and tests through GitHub Actions.</p>
-          <p class="mono tags">C · gcc · make · gcov · GitHub Actions</p>
-          <p class="links"><span class="muted">Course project · code is private</span></p>
-        </div>
-        <figure class="shot"><img src="assets/timewasters.png" alt="Time Wasters terminal app showing the Zip puzzle board" loading="lazy"></figure>
-      </article>
-
-      <!-- Q-Arm -->
-      <article class="project" id="qarm" style="--accent: var(--red)">
-        <div class="project-info">
-          <p class="mono kicker">Robotics · hardware</p>
-          <p class="stat">+27%</p>
-          <p class="stat-cap">positioning repeatability over 15+ test cycles</p>
-          <h3>Q-Arm Robotic Control</h3>
-          <p class="mono role">My role · control software + end effector</p>
-          <p>Control software for a Quanser Q-Arm: serial communication, motion sequencing and sensor feedback, plus a custom end effector.</p>
-          <p class="mono tags">Python · C · serial comms · hardware</p>
-          <p class="links"><a href="https://github.com/Zeel134">GitHub ↗</a></p>
-        </div>
-        <figure class="shot log mono" aria-hidden="true">
-          <span>&gt; qarm.home()</span>
-          <span>&gt; qarm.move(x=0.42, y=0.10, z=0.18)</span>
-          <span class="ok">  ✓ reached target</span>
-          <span>&gt; gripper.close()</span>
-          <span class="ok">  ✓ object detected</span>
-          <span>&gt; run_cycle(15)</span>
-          <span class="ok">  ✓ 15/15 cycles · repeatability +27%</span>
-        </figure>
-      </article>
-
-      <!-- GoodNeighbour -->
-      <article class="project flip" id="goodneighbour" style="--accent: var(--red)">
-        <div class="project-info">
-          <p class="mono kicker">Hackathon · DeltaHacks 2026</p>
-          <p class="stat">36h</p>
-          <p class="stat-cap">from idea to working demo, team of 4</p>
-          <h3>GoodNeighbour</h3>
-          <p class="mono role">Hackathon prototype</p>
-          <p>Neighbours post requests for help (moving, gardening, tech support) and people nearby accept them. Requests are sorted by distance using the browser's Geolocation API and the Haversine formula. A proper backend is in progress.</p>
-          <p class="mono tags">JavaScript · HTML/CSS · Geolocation API · localStorage</p>
-          <p class="links"><a href="https://github.com/Zeel134/DeltaHacks2026---GoodNeighbour">Code on GitHub ↗</a></p>
-        </div>
-        <figure class="shot list mono" aria-hidden="true">
-          <span class="row"><b>Help moving a couch</b><i>0.3 km</i></span>
-          <span class="row"><b>Borrow a ladder</b><i>0.6 km</i></span>
-          <span class="row"><b>Set up a new router</b><i>1.1 km</i></span>
-          <span class="row"><b>Water plants Sat–Sun</b><i>1.4 km</i></span>
-          <span class="row taken"><b>Shovel driveway</b><i>accepted</i></span>
-        </figure>
-      </article>
-    </section>
-
-    <!-- ============ EXPERIENCE ============ -->
-    <section id="experience" class="experience">
-      <h2 class="section-title">Experience</h2>
-
-      <div class="job">
-        <p class="mono when">Apr – Aug 2026</p>
-        <div>
-          <h3>Mobile Climate Control</h3>
-          <p class="mono role">Software Engineering Intern · Vaughan, ON</p>
-          <ul>
-            <li>Shipped a React/TypeScript hardware-testing platform across 5 production stations, cutting manual testing time by 38%.</li>
-            <li>Built FastAPI services for 100K+ daily telemetry events; Redis caching and PostgreSQL indexing cut p95 latency from 1.8 s to 970 ms.</li>
-            <li>Built an equipment-failure summarizer with Azure OpenAI, LangChain and pgvector, cutting resolution time by 31%.</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="job">
-        <p class="mono when">Apr 2026 – now</p>
-        <div>
-          <h3>Alleviate Physiotherapy</h3>
-          <p class="mono role">Software Engineering Intern · Remote</p>
-          <ul>
-            <li>Automated data sync across 3 internal systems with Python and SQLAlchemy, taking weekly reporting from 6 hours to 65 minutes.</li>
-            <li>Raised workflow reliability by 43% with integration tests, structured error handling and retries.</li>
-            <li>Built a scheduling and inventory platform with React, Node.js, Express and PostgreSQL.</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="job">
-        <p class="mono when">May – Aug 2025</p>
-        <div>
-          <h3>Apolo Manufacturing</h3>
-          <p class="mono role">Software Development Intern · Brampton, ON</p>
-          <ul>
-            <li>Built Python/SQL data services for 50K+ daily events across 50 production lines, cutting reporting time by 91%.</li>
-            <li>Made Power BI dashboards for downtime and faults, cutting troubleshooting response time by 29%.</li>
-            <li>Reworked SQL joins and indexes to make reports 52% faster.</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ SKILLS ============ -->
-    <section class="skills">
-      <h2 class="section-title">Toolbox</h2>
-      <div class="skill-grid mono">
-        <div><h4>Backend</h4><p>Python, FastAPI, Node.js, Express, SQLAlchemy, PostgreSQL, Redis</p></div>
-        <div><h4>ML / Vision</h4><p>PyTorch, OpenCV, ONNX, LangChain, pgvector, Pandas</p></div>
-        <div><h4>Frontend</h4><p>React, Next.js, TypeScript, JavaScript, Tailwind</p></div>
-        <div><h4>Systems + tools</h4><p>C, Java, Linux, Git, GitHub Actions, Docker, Pytest</p></div>
-      </div>
-    </section>
-
-    <!-- ============ CONTACT ============ -->
-    <section id="contact" class="contact">
-      <p class="mono kicker">Got an internship, a project, or a question?</p>
-      <a class="big-link" href="mailto:punjabiz@mcmaster.ca">Say hi ↗</a>
-      <p class="mono contact-links">
-        <a href="mailto:punjabiz@mcmaster.ca">punjabiz@mcmaster.ca</a>
-        <a href="https://github.com/Zeel134">github.com/Zeel134</a>
-      </p>
-    </section>
   </main>
 
-  <footer class="mono">
-    <span>Zeel Punjabi · 2026</span>
-    <a href="#desk">Back to the desk ↑</a>
-  </footer>
 
   <script src="js/three.min.js"></script>
   <script src="js/main.js"></script>

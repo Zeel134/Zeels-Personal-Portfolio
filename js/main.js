@@ -38,7 +38,7 @@
       role: "Built it solo",
       text: "Tracks how a mole or skin spot changes over time from phone photos. OpenCV outlines the spot and scores its shape, border and colour; an EfficientNet model I trained on HAM10000 runs with ONNX Runtime behind FastAPI.",
       tags: "Next.js · FastAPI · OpenCV · PyTorch · ONNX",
-      links: [["Code on GitHub ↗", "https://github.com/Zeel134/SkinAI"], ["More ↓", "#skinai"]],
+      links: [["Code on GitHub ↗", "https://github.com/Zeel134/SkinAI"]],
     },
     timewasters: {
       label: "Laptop · Time Wasters",
@@ -49,7 +49,7 @@
       role: "Zip game, --help, tests",
       text: "Software-themed brain teasers: Connections, Minesweeper, Wordle, Krillion and LinkedIn Zip. I built the Zip game (try it on the desk), the --help system and the Zip unit tests with gcov coverage.",
       tags: "C · gcc · make · gcov · GitHub Actions",
-      links: [["Play Zip on the desk", "zip"], ["More ↓", "#timewasters"]],
+      links: [["Play Zip on the desk", "zip"]],
     },
     qarm: {
       label: "Robot arm · Q-Arm",
@@ -60,7 +60,7 @@
       role: "Control software + end effector",
       text: "Control software for a Quanser Q-Arm: serial communication, motion sequencing and sensor feedback, plus a custom end effector.",
       tags: "Python · C · serial comms · hardware",
-      links: [["GitHub ↗", "https://github.com/Zeel134"], ["More ↓", "#qarm"]],
+      links: [["GitHub ↗", "https://github.com/Zeel134"]],
     },
     goodneighbour: {
       label: "Houses · GoodNeighbour",
@@ -71,7 +71,7 @@
       role: "Hackathon prototype",
       text: "Neighbours post requests for help and people nearby accept them, sorted by distance with the Geolocation API and the Haversine formula. A proper backend is in progress.",
       tags: "JavaScript · Geolocation API · localStorage",
-      links: [["Code on GitHub ↗", "https://github.com/Zeel134/DeltaHacks2026---GoodNeighbour"], ["More ↓", "#goodneighbour"]],
+      links: [["Code on GitHub ↗", "https://github.com/Zeel134/DeltaHacks2026---GoodNeighbour"]],
     },
     zip: {
       label: "Play my Zip puzzle",
@@ -79,6 +79,26 @@
       title: "Zip puzzle",
       text: "Drag from 1 through 2, 3 and 4 in order, and fill every square. Drag back over your route to undo.",
       game: true,
+    },
+    experience: {
+      label: "Clipboard · Experience",
+      kicker: "3 software internships",
+      title: "Experience",
+      html: `
+        <ul class="jobs">
+          <li><b>Mobile Climate Control</b><span class="mono">Software Engineering Intern · Apr – Aug 2026 · Vaughan, ON</span>
+            <p>Shipped a React/TypeScript hardware-testing platform across 5 production stations (−38% manual testing). Built FastAPI services for 100K+ daily telemetry events; Redis + PostgreSQL indexing took p95 latency from 1.8 s to 970 ms. Built an equipment-failure summarizer with Azure OpenAI, LangChain and pgvector (−31% resolution time).</p></li>
+          <li><b>Alleviate Physiotherapy</b><span class="mono">Software Engineering Intern · Apr 2026 – now · Remote</span>
+            <p>Automated data sync across 3 internal systems with Python and SQLAlchemy, taking weekly reporting from 6 hours to 65 minutes. Raised workflow reliability 43% with integration tests, error handling and retries.</p></li>
+          <li><b>Apolo Manufacturing</b><span class="mono">Software Development Intern · May – Aug 2025 · Brampton, ON</span>
+            <p>Built Python/SQL data services for 50K+ daily events across 50 production lines (−91% reporting time). Power BI dashboards cut troubleshooting response 29%; reworked SQL made reports 52% faster.</p></li>
+        </ul>
+        <div class="toolbox mono">
+          <span><b>Backend</b> Python, FastAPI, Node.js, Express, SQLAlchemy, PostgreSQL, Redis</span>
+          <span><b>ML / vision</b> PyTorch, OpenCV, ONNX, LangChain, pgvector, Pandas</span>
+          <span><b>Frontend</b> React, Next.js, TypeScript, JavaScript, Tailwind</span>
+          <span><b>Systems</b> C, Java, Linux, Git, GitHub Actions, Docker, Pytest</span>
+        </div>`,
     },
     contact: {
       label: "Sticky note · Contact",
@@ -95,8 +115,25 @@
     if (!T) throw new Error("no three.js");
     renderer = new T.WebGLRenderer({ antialias: true, alpha: true });
   } catch (err) {
-    section.classList.add("no-3d");
+    showWithout3D();
     return;
+  }
+
+  // Very old browsers: no 3D, so list everything as plain text instead
+  function showWithout3D() {
+    section.classList.add("no-3d");
+    const intro = section.querySelector(".desk-intro");
+    intro.querySelector(".lead").textContent = "Second-year software engineering student at McMaster.";
+    let html = "";
+    for (const [key, c] of Object.entries(CARDS)) {
+      if (c.game) continue;
+      html += `<div class="card-plain"><h3>${c.title}</h3>${c.text ? `<p>${c.text}</p>` : ""}${c.html || ""}</div>`;
+    }
+    const list = document.createElement("div");
+    list.className = "plain-list";
+    list.innerHTML = html;
+    intro.appendChild(list);
+    document.documentElement.style.overflow = document.body.style.overflow = "auto";
   }
   T.ColorManagement.legacyMode = false;
   renderer.outputEncoding = T.sRGBEncoding;
@@ -658,8 +695,54 @@
     if (!el) return;
     el.classList.toggle("win", game.solved);
     el.querySelector("span").innerHTML = game.solved
-      ? 'Solved! <a href="#timewasters">The full game is in C ↓</a>'
+      ? 'Solved! <a href="#" data-go="timewasters">See the C version</a>'
       : game.note || `${game.path.length} / 25 squares`;
+  }
+
+  // =====================================================================
+  // CLIPBOARD  ->  Experience
+  // =====================================================================
+  {
+    const g = new T.Group();
+    g.position.set(2.55, 0, 1.0);
+    g.rotation.y = -0.35;
+    const boardM = box(0.62, 0.025, 0.84, mat("#8a6a48", { roughness: 0.8 }));
+    boardM.position.y = 0.0125;
+    g.add(boardM);
+    const sheet = canvasTexture(256, 340, (c, w, h) => {
+      c.fillStyle = "#fbf9f4";
+      c.fillRect(0, 0, w, h);
+      c.fillStyle = COL.ink;
+      c.font = "34px Anton, Impact, sans-serif";
+      c.fillText("EXPERIENCE", 22, 74);
+      c.fillStyle = COL.red;
+      c.fillRect(22, 86, 120, 4);
+      const jobs = ["Mobile Climate Control", "Alleviate Physio", "Apolo Manufacturing"];
+      jobs.forEach((j, k) => {
+        const y = 130 + k * 62;
+        c.fillStyle = COL.ink;
+        c.font = "16px 'DM Mono', monospace";
+        c.fillText(j, 22, y);
+        c.fillStyle = "#c9c2b2";
+        c.fillRect(22, y + 12, 200, 5);
+        c.fillRect(22, y + 24, 150, 5);
+      });
+      c.fillStyle = COL.red;
+      c.font = "15px 'DM Mono', monospace";
+      c.fillText("3 internships", 22, 318);
+    });
+    const paperMats = [mat("#fbf9f4"), mat("#fbf9f4"), new T.MeshStandardMaterial({ map: sheet.tex, roughness: 0.85 }),
+      mat("#fbf9f4"), mat("#fbf9f4"), mat("#fbf9f4")];
+    const paper = new T.Mesh(new T.BoxGeometry(0.54, 0.008, 0.72), paperMats);
+    paper.position.set(0, 0.03, 0.03);
+    paper.castShadow = paper.receiveShadow = true;
+    g.add(paper);
+    const clip = box(0.26, 0.05, 0.08, mat(COL.red, { roughness: 0.35, metalness: 0.3 }));
+    clip.position.set(0, 0.05, -0.37);
+    g.add(clip);
+    g.userData.redraw = () => sheet.redraw(0);
+    desk.add(g);
+    clickable.experience = g;
   }
 
   // =====================================================================
@@ -745,6 +828,7 @@
     qarm:          { pos: V(4.9, 2.9, 3.7),  look: V(2.55, 1.05, -0.75) },
     goodneighbour: { pos: V(-2.2, 2.0, 3.4), look: V(-2.55, 0.3, 0.6) },
     contact:       { pos: V(-1.45, 1.9, 2.75), look: V(-1.55, 0.0, 1.15) },
+    experience:    { pos: V(2.75, 2.1, 2.55), look: V(2.5, 0.0, 0.95) },
     zip:           { pos: V(0.3, 2.75, 2.45), look: V(0.3, 0.0, 1.12) },
   };
 
@@ -781,7 +865,8 @@
     if (c.stat) html += `<p class="stat">${c.stat}</p><p class="stat-cap">${c.statCap}</p>`;
     html += `<h3>${c.title}</h3>`;
     if (c.role) html += `<p class="mono role">My role · ${c.role}</p>`;
-    html += `<p class="text">${c.text}</p>`;
+    if (c.text) html += `<p class="text">${c.text}</p>`;
+    if (c.html) html += c.html;
     if (c.tags) html += `<p class="mono tags">${c.tags}</p>`;
     if (c.game) html += `<div class="mono zip-status" id="zip-status"><span></span><button type="button" id="zip-reset">Reset</button></div>`;
     if (c.links) {
@@ -796,10 +881,7 @@
       document.getElementById("zip-reset").addEventListener("click", zipReset);
       updateZipStatus();
     }
-    cardBody.querySelectorAll("[data-go]").forEach((a) =>
-      a.addEventListener("click", (e) => { e.preventDefault(); focus(a.dataset.go); }));
-    cardBody.querySelectorAll('a[href^="#"]').forEach((a) =>
-      a.addEventListener("click", () => unfocus()));
+    
   }
 
   function focus(key) {
@@ -819,8 +901,13 @@
     flyTo("overview");
   }
   document.getElementById("card-close").addEventListener("click", unfocus);
+  // links inside a card that open another object, e.g. "Play Zip on the desk"
+  cardBody.addEventListener("click", (e) => {
+    const a = e.target.closest("[data-go]");
+    if (a) { e.preventDefault(); focus(a.dataset.go); }
+  });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") unfocus(); });
-  section.querySelectorAll(".desk-menu button").forEach((b) =>
+  document.querySelectorAll("button[data-key]").forEach((b) =>
     b.addEventListener("click", () => focus(b.dataset.key)));
 
   // =====================================================================
