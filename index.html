@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Zeel Punjabi · Software Engineering @ McMaster</title>
   <meta name="description" content="Zeel Punjabi, second-year software engineering student at McMaster. Backend, ML and systems projects.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%232236f5'/%3E%3Ctext x='32' y='47' font-size='38' font-weight='900' text-anchor='middle' fill='%23f4f1e8' font-family='Impact,Arial'%3EZ%3C/text%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23141414'/%3E%3Ctext x='32' y='47' font-size='38' font-weight='900' text-anchor='middle' fill='%23f3efe6' font-family='Impact,Arial'%3EZ%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -14,7 +14,7 @@
 <body>
 
   <header class="nav">
-    <a href="#top" class="logo">ZP</a>
+    <a href="#desk" class="logo">ZP</a>
     <nav>
       <a href="#work">Work</a>
       <a href="#experience">Experience</a>
@@ -24,33 +24,34 @@
 
   <main id="top">
 
-    <!-- ============ HERO ============ -->
-    <section class="hero">
-      <h1 class="name">
-        <span>Zeel</span>
-        <span>Punjabi</span>
-      </h1>
+    <!-- ============ HERO: a 3D desk you can explore ============ -->
+    <section class="desk" id="desk">
+      <div class="desk-stage" id="stage" aria-hidden="true"></div>
 
-      <div class="hero-row">
-        <div class="hero-text">
-          <p class="lead">Second-year software engineering student at McMaster. I build backends, small ML tools, and things that run in a terminal.</p>
-          <p class="status mono"><span class="dot"></span>Looking for Summer 2027 internships · Hamilton, ON</p>
-          <div class="hero-links">
-            <a class="btn" href="#work">See my work ↓</a>
-            <a class="btn ghost" href="mailto:punjabiz@mcmaster.ca">punjabiz@mcmaster.ca</a>
-          </div>
-        </div>
-
-        <!-- Mini version of the Zip game I built for Time Wasters -->
-        <div class="zip">
-          <p class="mono zip-label">Try my Zip puzzle: drag from 1, hit 2 → 3 → 4, fill every square.</p>
-          <div class="zip-board" id="zip" aria-label="Zip puzzle, 5 by 5"></div>
-          <div class="zip-foot mono">
-            <span id="zip-msg">0 / 25 squares</span>
-            <button id="zip-reset" type="button">Reset</button>
-          </div>
-        </div>
+      <div class="desk-intro">
+        <h1 class="name"><span>Zeel</span> <span>Punjabi</span></h1>
+        <p class="lead">Second-year software engineering student at McMaster. This is my desk. Click anything on it.</p>
+        <p class="status mono"><span class="dot"></span>Looking for Summer 2027 internships · Hamilton, ON</p>
       </div>
+
+      <!-- same objects as buttons, for keyboard users and anyone who'd rather not hunt -->
+      <nav class="desk-menu mono" aria-label="Explore the desk">
+        <button data-key="skinai">Phone · SkinAI</button>
+        <button data-key="timewasters">Laptop · Time Wasters</button>
+        <button data-key="qarm">Robot arm · Q-Arm</button>
+        <button data-key="goodneighbour">Houses · GoodNeighbour</button>
+        <button data-key="zip">Zip puzzle</button>
+        <button data-key="contact">Sticky note · Contact</button>
+      </nav>
+
+      <p class="desk-scroll mono"><a href="#work">or scroll for the plain version ↓</a></p>
+
+      <div class="hover-label mono" id="hover-label"></div>
+
+      <aside class="card" id="card" aria-live="polite">
+        <button class="card-close" id="card-close" type="button" aria-label="Close">✕</button>
+        <div id="card-body"></div>
+      </aside>
     </section>
 
     <!-- ============ WORK ============ -->
@@ -58,7 +59,7 @@
       <h2 class="section-title">Work</h2>
 
       <!-- SkinAI -->
-      <article class="project" style="--accent: var(--lime)">
+      <article class="project" id="skinai" style="--accent: var(--red)">
         <div class="project-info">
           <p class="mono kicker">Computer vision + ML · 2026</p>
           <p class="stat">75.7%</p>
@@ -73,7 +74,7 @@
       </article>
 
       <!-- Time Wasters -->
-      <article class="project flip" id="timewasters" style="--accent: var(--peach)">
+      <article class="project flip" id="timewasters" style="--accent: var(--red)">
         <div class="project-info">
           <p class="mono kicker">C · team of 5 · 2026</p>
           <p class="stat">5 games</p>
@@ -88,7 +89,7 @@
       </article>
 
       <!-- Q-Arm -->
-      <article class="project" style="--accent: var(--pink)">
+      <article class="project" id="qarm" style="--accent: var(--red)">
         <div class="project-info">
           <p class="mono kicker">Robotics · hardware</p>
           <p class="stat">+27%</p>
@@ -111,7 +112,7 @@
       </article>
 
       <!-- GoodNeighbour -->
-      <article class="project flip" style="--accent: var(--mint)">
+      <article class="project flip" id="goodneighbour" style="--accent: var(--red)">
         <div class="project-info">
           <p class="mono kicker">Hackathon · DeltaHacks 2026</p>
           <p class="stat">36h</p>
@@ -200,9 +201,10 @@
 
   <footer class="mono">
     <span>Zeel Punjabi · 2026</span>
-    <a href="#top">Back to top ↑</a>
+    <a href="#desk">Back to the desk ↑</a>
   </footer>
 
+  <script src="js/three.min.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>
