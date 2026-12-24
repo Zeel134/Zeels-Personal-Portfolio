@@ -29,6 +29,18 @@
 
   // ---------- the text for each object's card ----------
   const CARDS = {
+    about: {
+      kicker: "The person behind the desk",
+      title: "Hi, I'm Zeel",
+      text: "I'm in second year of software engineering at McMaster. I like work where you can see that it helped: a faster query, a cleaner workflow, a weekly report that takes an hour instead of six.</p><p class='text'>My projects wander, from a skin-tracking app to a robot arm to a puzzle game in C. Most of them are on this desk.",
+      links: [["What I do off the clock", "life"], ["Say hi", "contact"]],
+    },
+    life: {
+      kicker: "Nothing to do with code",
+      title: "Off the clock",
+      text: "Music, books and shows, and travelling with a camera. They're as much a part of me as the projects are.",
+      links: [["About me", "about"], ["Say hi", "contact"]],
+    },
     skinai: {
       label: "Phone · SkinAI",
       kicker: "Computer vision + ML · 2026",
@@ -79,6 +91,16 @@
       title: "Zip puzzle",
       text: "Drag from 1 through 2, 3 and 4 in order, and fill every square. Drag back over your route to undo.",
       game: true,
+    },
+    gymbros: {
+      label: "Dumbbell · Gym Bros",
+      kicker: "Computer vision · in progress · team of 2",
+      stat: "6",
+      statCap: "exercises in v1, with reps counted and form judged from phone video",
+      title: "Gym Bros",
+      role: "Pose pipeline",
+      text: "Film a set on your phone and Gym Bros finds your joints, counts your reps and says whether your form was good or bad. MediaPipe finds 13 joints per frame, joint angles drive rep detection, and Random Forest models name the exercise and judge the form. The prototype already tracks clean lunge reps from my own recordings; v1 is tested on people the models never saw.",
+      tags: "Python · OpenCV · MediaPipe · scikit-learn · pandas",
     },
     experience: {
       label: "Clipboard · Experience",
@@ -151,7 +173,7 @@
   sun.position.set(-5, 9, 6);
   sun.castShadow = true;
   sun.shadow.mapSize.set(2048, 2048);
-  Object.assign(sun.shadow.camera, { left: -6, right: 6, top: 5, bottom: -5, near: 1, far: 30 });
+  Object.assign(sun.shadow.camera, { left: -7, right: 7, top: 6, bottom: -6, near: 1, far: 30 });
   sun.shadow.bias = -0.0005;
   scene.add(sun);
 
@@ -208,10 +230,10 @@
   const desk = new T.Group();
   scene.add(desk);
 
-  const top = box(7.4, 0.2, 3.6, mat(COL.desk, { roughness: 0.75 }));
+  const top = box(8.9, 0.2, 4.1, mat(COL.desk, { roughness: 0.75 }));
   top.position.y = -0.1;
   desk.add(top);
-  for (const [x, z] of [[-3.45, -1.55], [3.45, -1.55], [-3.45, 1.55], [3.45, 1.55]]) {
+  for (const [x, z] of [[-4.2, -1.8], [4.2, -1.8], [-4.2, 1.8], [4.2, 1.8]]) {
     const leg = box(0.16, 2.6, 0.16, mat(COL.ink));
     leg.position.set(x, -1.5, z);
     desk.add(leg);
@@ -228,7 +250,7 @@
   // =====================================================================
   {
     const g = new T.Group();
-    g.position.set(-0.85, 0, -0.45);
+    g.position.set(-0.9, 0, -1);
     g.rotation.y = 0.12;
 
     const metal = mat(COL.metal, { roughness: 0.35, metalness: 0.4 });
@@ -309,7 +331,7 @@
   // =====================================================================
   {
     const g = new T.Group();
-    g.position.set(1.55, 0, 0.15);
+    g.position.set(1.3, 0, -0.9);
     g.rotation.y = -0.4;
 
     const standMat = mat(COL.ink);
@@ -404,7 +426,7 @@
   // =====================================================================
   {
     const g = new T.Group();
-    g.position.set(2.75, 0, -0.75);
+    g.position.set(3.4, 0, -1);
 
     const red = mat(COL.red, { roughness: 0.45 });
     const cream = mat(COL.paper, { roughness: 0.5 });
@@ -467,7 +489,7 @@
   // =====================================================================
   {
     const g = new T.Group();
-    g.position.set(-2.55, 0, 0.75);
+    g.position.set(-2.95, 0, 0.98);
     g.rotation.y = 0.35;
 
     function house(w, h, d, wall, roofColour) {
@@ -542,7 +564,7 @@
   // =====================================================================
   {
     const g = new T.Group();
-    g.position.set(-1.55, 0, 1.2);
+    g.position.set(-1.55, 0, 1.35);
     g.rotation.y = -0.18;
     const note = canvasTexture(256, 256, (c, w, h) => {
       c.fillStyle = COL.red;
@@ -582,7 +604,7 @@
   const zipBlocks = [];
   {
     const g = new T.Group();
-    g.position.set(0.3, 0, 1.15);
+    g.position.set(-0.05, 0, 1.2);
 
     const tray = box(1.36, 0.06, 1.36, mat(COL.ink));
     tray.position.y = 0.03;
@@ -704,7 +726,7 @@
   // =====================================================================
   {
     const g = new T.Group();
-    g.position.set(2.55, 0, 1.0);
+    g.position.set(2.75, 0, 1.25);
     g.rotation.y = -0.35;
     const boardM = box(0.62, 0.025, 0.84, mat("#8a6a48", { roughness: 0.8 }));
     boardM.position.y = 0.0125;
@@ -746,11 +768,35 @@
   }
 
   // =====================================================================
-  // DECORATION (not clickable): lamp, mug, pencil
+  // DUMBBELL  ->  Gym Bros
+  // =====================================================================
+  {
+    const g = new T.Group();
+    g.position.set(1.5, 0, 1.25);
+    g.rotation.y = 0.5;
+    const handle = cyl(0.05, 0.05, 0.7, mat(COL.metal, { metalness: 0.5, roughness: 0.35 }));
+    handle.rotation.z = Math.PI / 2;     // lies flat, along x
+    handle.position.y = 0.16;
+    g.add(handle);
+    for (const side of [-1, 1]) {
+      const plate = cyl(0.16, 0.16, 0.12, mat(COL.ink));
+      plate.rotation.z = Math.PI / 2;
+      plate.position.set(side * 0.27, 0.16, 0);
+      const ring = cyl(0.165, 0.165, 0.03, mat(COL.red));
+      ring.rotation.z = Math.PI / 2;
+      ring.position.set(side * 0.2, 0.16, 0);
+      g.add(plate, ring);
+    }
+    desk.add(g);
+    clickable.gymbros = g;
+  }
+
+  // =====================================================================
+  // DECORATION (not clickable): lamp, pencil
   // =====================================================================
   {
     const lamp = new T.Group();
-    lamp.position.set(-3.0, 0, -1.2);
+    lamp.position.set(-4.0, 0, -1.5);
     const dark = mat(COL.ink);
     const lbase = cyl(0.3, 0.34, 0.06, dark);
     lbase.position.y = 0.03;
@@ -776,27 +822,9 @@
     lamp.add(glow);
     desk.add(lamp);
 
-    const mug = new T.Group();
-    mug.position.set(0.75, 0, -1.25);
-    const cup = cyl(0.17, 0.15, 0.38, mat(COL.paper));
-    cup.position.y = 0.19;
-    mug.add(cup);
-    const band = cyl(0.172, 0.172, 0.08, mat(COL.red));
-    band.position.y = 0.24;
-    mug.add(band);
-    const handle = new T.Mesh(new T.TorusGeometry(0.09, 0.025, 12, 24), mat(COL.paper));
-    handle.position.set(0.18, 0.2, 0);
-    handle.castShadow = true;
-    mug.add(handle);
-    const coffee = new T.Mesh(new T.CircleGeometry(0.15, 24), mat("#3b2418"));
-    coffee.rotation.x = -Math.PI / 2;
-    coffee.position.y = 0.35;
-    mug.add(coffee);
-    desk.add(mug);
-
     const pencil = new T.Group();
-    pencil.position.set(-0.35, 0.03, 1.25);
-    pencil.rotation.y = 0.9;
+    pencil.position.set(3.7, 0.03, 1.2);
+    pencil.rotation.y = 1.2;
     const stick = cyl(0.028, 0.028, 0.7, mat("#f0b429"), 6);
     stick.rotation.z = Math.PI / 2;
     pencil.add(stick);
@@ -822,14 +850,18 @@
   // =====================================================================
   const V = (x, y, z) => new T.Vector3(x, y, z);
   const VIEWS = {
-    overview:      { pos: V(0.4, 6.2, 9.4),  look: V(0.2, 0.45, 0.1) },
-    timewasters:   { pos: V(-0.55, 1.75, 2.3), look: V(-0.8, 0.62, -0.6) },
-    skinai:        { pos: V(2.55, 1.35, 2.05), look: V(1.5, 0.5, 0.05) },
-    qarm:          { pos: V(4.9, 2.9, 3.7),  look: V(2.55, 1.05, -0.75) },
-    goodneighbour: { pos: V(-2.2, 2.0, 3.4), look: V(-2.55, 0.3, 0.6) },
-    contact:       { pos: V(-1.45, 1.9, 2.75), look: V(-1.55, 0.0, 1.15) },
-    experience:    { pos: V(2.75, 2.1, 2.55), look: V(2.5, 0.0, 0.95) },
-    zip:           { pos: V(0.3, 2.75, 2.45), look: V(0.3, 0.0, 1.12) },
+    overview:      { pos: V(0.4, 7.2, 11.1),  look: V(0.2, 0.45, 0.1) },
+    // no object of their own: opened from the menu, so just move in on the whole desk
+    about:         { pos: V(0.5, 3.6, 5.0), look: V(0.5, 0.25, 0.2) },
+    life:          { pos: V(0.5, 3.6, 5.0), look: V(0.5, 0.25, 0.2) },
+    timewasters:   { pos: V(-0.6, 1.75, 1.75), look: V(-0.85, 0.62, -1.15) },
+    skinai:        { pos: V(2.3, 1.35, 1), look: V(1.25, 0.5, -1) },
+    qarm:          { pos: V(5.55, 2.9, 3.45), look: V(3.2, 1.05, -1) },
+    goodneighbour: { pos: V(-2.6, 2, 3.73), look: V(-2.95, 0.35, 0.88) },
+    contact:       { pos: V(-1.45, 1.9, 2.95), look: V(-1.55, 0, 1.3) },
+    gymbros:       { pos: V(1.95, 1.3, 2.55), look: V(1.5, 0.15, 1.25) },
+    experience:    { pos: V(2.95, 2.1, 2.8), look: V(2.7, 0, 1.2) },
+    zip:           { pos: V(-0.05, 2.75, 2.5), look: V(-0.05, 0, 1.17) },
   };
 
   const cam = { pos: VIEWS.overview.pos.clone(), look: VIEWS.overview.look.clone() };
@@ -841,7 +873,8 @@
   // On tall / narrow screens, pull the overview camera back so the desk fits
   function fitted(view) {
     const aspect = stage.clientWidth / Math.max(1, stage.clientHeight);
-    const k = view === VIEWS.overview ? Math.max(1, 1.55 / aspect) ** 0.85 : Math.max(1, 1.5 / aspect) ** 0.8;
+    const k = view === VIEWS.overview ? Math.max(1, 1.55 / aspect) ** 0.95
+      : Math.max(1, 1.5 / aspect) ** 0.8 * (stage.clientWidth > 700 ? Math.max(1, 1250 / stage.clientWidth) : 1);   // narrow windows: stay clear of the card
     const pos = view.look.clone().add(view.pos.clone().sub(view.look).multiplyScalar(k));
     return { pos, look: view.look.clone() };
   }
@@ -1021,7 +1054,7 @@
 
     // camera flight
     if (flight) {
-      const k = Math.min(1, (now - flight.start) / flight.dur);
+      const k = Math.min(1, Math.max(0, (now - flight.start) / flight.dur));   // a frame can start just before the click
       const e = ease(k);
       cam.pos.lerpVectors(flight.fromPos, flight.toPos, e);
       cam.look.lerpVectors(flight.fromLook, flight.toLook, e);
@@ -1036,10 +1069,10 @@
     // slide the picture aside to make room for the card
     const wide = stage.clientWidth > 700;
     const wantShift = focused ? 1 : -0.85;   // -1 = desk moves right, +1 = desk moves left
-    shift += (wantShift - shift) * 0.08;
+    shift += (wantShift - shift) * (reduceMotion ? 1 : 0.08);
     const w = stage.clientWidth, h = stage.clientHeight;
     if (wide) {
-      const dx = Math.min(220, w * 0.17);
+      const dx = Math.min(220, w * 0.2);
       camera.setViewOffset(w + dx * 2, h, dx + dx * shift, 0, w, h);
     } else {
       const dy = h * 0.2;
@@ -1076,5 +1109,5 @@
   requestAnimationFrame(frame);
 
   // for testing in the console
-  window.__desk = { camera, focus, unfocus, zipBlocks, game };
+  window.__desk = { scene, desk, clickable, camera, focus, unfocus, zipBlocks, game };
 })();

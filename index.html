@@ -9,13 +9,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=5">
+  <link rel="stylesheet" href="css/styles.css?v=12">
 </head>
 <body>
 
   <header class="nav">
     <span class="logo">ZP</span>
     <nav>
+      <button data-key="about">About</button>
       <button data-key="experience">Experience</button>
       <button data-key="contact">Contact</button>
       <a href="https://github.com/Zeel134" target="_blank" rel="noopener">GitHub ↗</a>
@@ -31,16 +32,18 @@
       <div class="desk-intro">
         <h1 class="name"><span>Zeel</span> <span>Punjabi</span></h1>
         <p class="lead">Second-year software engineering student at McMaster. This is my desk. Click anything on it.</p>
-        <p class="status mono"><span class="dot"></span>Looking for Summer 2027 internships · Hamilton, ON</p>
+        <p class="status mono"><span class="dot"></span>Looking for Summer 2027 internships</p>
       </div>
 
-      <!-- same objects as buttons, for keyboard users and anyone who'd rather not hunt -->
+      <!-- same objects as buttons for keyboard users: hidden until you Tab into it -->
       <nav class="desk-menu mono" aria-label="Explore the desk">
+        <button data-key="about">About me</button>
         <button data-key="skinai">Phone · SkinAI</button>
         <button data-key="timewasters">Laptop · Time Wasters</button>
         <button data-key="qarm">Robot arm · Q-Arm</button>
         <button data-key="goodneighbour">Houses · GoodNeighbour</button>
         <button data-key="zip">Zip puzzle</button>
+        <button data-key="gymbros">Dumbbell · Gym Bros</button>
         <button data-key="experience">Clipboard · Experience</button>
         <button data-key="contact">Sticky note · Contact</button>
       </nav>
@@ -57,6 +60,6 @@
 
 
   <script src="js/three.min.js"></script>
-  <script src="js/main.js?v=5"></script>
+  <script src="js/main.js?v=16"></script>
 </body>
 </html>

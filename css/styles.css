@@ -47,6 +47,7 @@ code { white-space: nowrap; font-family: var(--mono); font-size: 0.85em; backgro
   pointer-events: none;            /* clicks go through to the desk... */
 }
 .nav > * { pointer-events: auto; } /* ...except on the logo and links */
+body:has(.desk.focused) .nav { opacity: 0; visibility: hidden; }   /* out of the way while a card is open */
 .logo { font-family: var(--display); font-size: 26px; text-decoration: none; color: var(--red); }
 .nav nav { display: flex; gap: 28px; }
 .nav nav a, .nav nav button {
@@ -86,7 +87,7 @@ code { white-space: nowrap; font-family: var(--mono); font-size: 0.85em; backgro
 }
 .name span { display: block; }
 .name span:last-child { color: transparent; -webkit-text-stroke: 1.5px var(--ink); }
-.lead { font-size: clamp(18px, 1.6vw, 22px); line-height: 1.35; margin-top: 18px; max-width: 30ch; }
+.lead { font-size: clamp(18px, 1.6vw, 22px); line-height: 1.35; margin-top: 18px; max-width: 26ch; }
 .status { margin-top: 14px; display: flex; align-items: center; gap: 10px; color: var(--ink-dim); }
 .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--red); flex: none; }
 
@@ -96,6 +97,7 @@ code { white-space: nowrap; font-family: var(--mono); font-size: 0.85em; backgro
   display: flex; flex-wrap: wrap; gap: 8px;
   transition: opacity .3s;
 }
+.desk-menu:not(:focus-within) { opacity: 0; pointer-events: none; }   /* appears when you Tab into it */
 .desk.focused .desk-menu { opacity: 0; pointer-events: none; }
 .desk-menu button {
   font: inherit; font-size: 12px; color: var(--ink);
@@ -104,7 +106,7 @@ code { white-space: nowrap; font-family: var(--mono); font-size: 0.85em; backgro
   padding: 7px 12px; cursor: pointer;
 }
 .desk-menu button:hover, .desk-menu button:focus-visible { border-color: var(--ink); background: var(--bg); }
-.desk.focused 
+
 /* label that follows the mouse over an object */
 .hover-label {
   position: absolute; z-index: 3; pointer-events: none;
@@ -137,7 +139,7 @@ code { white-space: nowrap; font-family: var(--mono); font-size: 0.85em; backgro
   font-size: 15px; color: var(--ink);
 }
 .card-close:hover { border-color: var(--ink); }
-.card .kicker { color: var(--ink-dim); }
+.card .kicker { color: var(--ink-dim); padding-right: 36px; }   /* room for the close button */
 .card .stat {
   font-family: var(--display); color: var(--red);
   font-size: 76px; line-height: 1; margin-top: 6px;
@@ -149,6 +151,7 @@ code { white-space: nowrap; font-family: var(--mono); font-size: 0.85em; backgro
 }
 .card .role { color: var(--red); margin: 6px 0 10px; }
 .card .text { color: var(--ink-dim); font-size: 15px; line-height: 1.55; }
+.card h3 + .text, .card .text + .text { margin-top: 10px; }
 .card .tags { margin-top: 12px; }
 .card .links { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 16px; font-weight: 600; font-size: 15px; }
 .card .links a { text-decoration: none; border-bottom: 2px solid var(--red); }
@@ -170,7 +173,7 @@ code { white-space: nowrap; font-family: var(--mono); font-size: 0.85em; backgro
 /* no WebGL: show the intro as a normal hero */
 .desk.no-3d .desk-menu { display: none; }
 .desk.no-3d .desk-intro { pointer-events: auto; position: static; padding: 100px var(--pad) 60px; max-width: 760px; }
-.desk.no-3d { height: auto; overflow: visible; }
+.desk.no-3d { position: static; height: auto; overflow: visible; }
 .plain-list { margin-top: 40px; display: grid; gap: 28px; }
 .plain-list h3 { font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: 30px; }
 
